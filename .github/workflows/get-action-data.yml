@@ -28,7 +28,8 @@ jobs:
       name: Load available actions
       id: load-actions
       with: 
-        PAT: ${{ secrets.PAT }}
+        # Only public repositories are read, so the built-in token is enough and it never expires
+        PAT: ${{ secrets.GITHUB_TOKEN }}
         user: ${{ github.repository_owner }}
         fetchReadmes: true
         
